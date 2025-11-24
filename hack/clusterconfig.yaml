@@ -1,0 +1,17 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: <eks-cluster-name>
+  region: us-east-2
+
+managedNodeGroups: # or nodeGroups for self-managed nodegroups
+  - name: gpu-nodes
+    instanceType: g4dn.xlarge
+    minSize: 1
+    maxSize: 2
+    desiredCapacity: 1
+    taints:
+      - key: only-gpu-workloads
+        value: "true"
+        effect: NoSchedule
