@@ -17,7 +17,6 @@ GPU node group
 
 ```sh
 cluster_name=my-cluster-name
-cluster_name=fabulous-badger-1764007365
 cat <<EOF > ./hack/clusterconfig.yaml
 apiVersion: eksctl.io/v1alpha5
 kind: ClusterConfig
